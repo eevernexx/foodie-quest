@@ -30,8 +30,11 @@ class _UploadPhotoScreenState extends State<UploadPhotoScreen> {
     });
   }
 
-  Future<void> _upload(BuildContext context) async {
+  Future<void> _upload() async {
     if (_image == null) return;
+
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
 
     final success = await Provider.of<PhotoProvider>(context, listen: false)
         .uploadPhoto(_image!, _captionController.text);
@@ -39,12 +42,12 @@ class _UploadPhotoScreenState extends State<UploadPhotoScreen> {
     if (!mounted) return;
 
     if (success) {
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(
+      navigator.pop();
+      messenger.showSnackBar(
         const SnackBar(content: Text('Upload successful!')),
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         const SnackBar(content: Text('Upload failed.')),
       );
     }
@@ -95,7 +98,7 @@ class _UploadPhotoScreenState extends State<UploadPhotoScreen> {
                     ? const CircularProgressIndicator()
                     : ElevatedButton(
                         onPressed:
-                            _image != null ? null : () => _upload(context),
+                            _image != null ? _upload : null,
                         child: const Text('Upload'),
                       );
               },

@@ -12,7 +12,7 @@ class ImageService {
       final fileName = '${DateTime.now().millisecondsSinceEpoch}.jpg';
       final path = 'uploads/$fileName';
 
-      await _client.storage.from('food_photos_invalid').upload(
+      await _client.storage.from('food-photos').upload(
             path,
             imageFile,
             fileOptions: const FileOptions(cacheControl: '3600', upsert: false),

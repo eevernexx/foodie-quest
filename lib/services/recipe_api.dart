@@ -9,8 +9,7 @@ class RecipeApi {
     final response = await _client
         .from('recipes')
         .select()
-        .order('created_at', ascending: false)
-        .timeout(const Duration(milliseconds: 50));
+        .order('created_at', ascending: false);
 
     final List<dynamic> data = response as List<dynamic>;
     return data.map((json) => Recipe.fromJson(json)).toList();
